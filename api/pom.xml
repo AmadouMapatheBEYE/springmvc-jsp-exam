@@ -10,14 +10,63 @@
     <packaging>war</packaging>
     <name>api Maven Webapp</name>
     <url>http://maven.apache.org</url>
+    <properties>
+        <resteasy.version>3.1.4.Final</resteasy.version>
+        <common.version>1.0-SNAPSHOT</common.version>
+        <metier.version>1.0-SNAPSHOT</metier.version>
+    </properties>
     <dependencies>
+        <!--  rest easy dependencies -->
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>3.8.1</version>
-            <scope>test</scope>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-servlet-initializer</artifactId>
+            <version>${resteasy.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-client</artifactId>
+            <version>${resteasy.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-jaxb-provider</artifactId>
+            <version>3.0.16.Final</version>
+        </dependency>
+        <!-- xml formater  -->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>2.3.1</version>
+        </dependency>
+
+        <!--  JSON Formater  -->
+        <dependency>
+            <groupId>org.jboss.resteasy</groupId>
+            <artifactId>resteasy-jackson-provider</artifactId>
+            <version>${resteasy.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.groupeisi</groupId>
+            <artifactId>common</artifactId>
+            <version>${common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.groupeisi</groupId>
+            <artifactId>metier</artifactId>
+            <version>${metier.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.groupeisi</groupId>
+                    <artifactId>common</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
     </dependencies>
+
+
     <build>
         <finalName>api</finalName>
     </build>
