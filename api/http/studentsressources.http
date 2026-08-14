@@ -1,0 +1,30 @@
+### Register new student
+
+POST http://localhost:8080/api/rest/students/save
+Content-Type: application/json
+
+{
+  "matricule": "MK22",
+  "prenom": "Idrissa",
+  "nom": "SECK",
+  "numeroTelephone": "7736261261"
+}
+
+### update student
+PUT http://localhost:8080/api/rest/students/update/1
+Content-Type: application/json
+
+{
+  "id": "1",
+  "firstName": "Moussa",
+  "lastName": "SECK",
+  "email": "seck@seck.sn",
+  "password": "passer"
+}
+
+### GET student
+GET http://localhost:8080/api/rest/students/MK22
+
+
+### GET All students
+GET http://localhost:8080/api/rest/students/all

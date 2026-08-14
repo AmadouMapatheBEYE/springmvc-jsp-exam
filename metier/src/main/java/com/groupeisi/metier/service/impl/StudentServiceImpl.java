@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Component
 public class StudentServiceImpl implements IStudentService {
 
@@ -33,5 +35,14 @@ public class StudentServiceImpl implements IStudentService {
             throw new RuntimeException("Aucune donnée trouver pour ce matricule");
         }
         return StudentMapper.toStudentDto(studentEntity);
+    }
+
+    @Override
+    public List<Student> getAll() {
+        Student student = new Student();
+        student.setMatricule("MK123");
+        student.setPrenom("Idrissa");
+        student.setNom("Coulibaly");
+        return List.of(student);
     }
 }
