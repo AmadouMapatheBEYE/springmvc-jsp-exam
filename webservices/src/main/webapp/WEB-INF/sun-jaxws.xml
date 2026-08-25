@@ -4,4 +4,8 @@
             implementation="com.groupeisi.webservices.service.StudentWebServiceImpl"
             name="StudentWebService"
             url-pattern="/studentWebService" />
+    <endpoint
+            implementation="com.groupeisi.webservices.service.RessourceWebServiceImpl"
+            name="RessourceWebService"
+            url-pattern="/ressourceWebService" />
 </endpoints>

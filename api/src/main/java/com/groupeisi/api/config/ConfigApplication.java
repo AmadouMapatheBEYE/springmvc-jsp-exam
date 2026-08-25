@@ -1,5 +1,6 @@
 package com.groupeisi.api.config;
 
+import com.groupeisi.api.controller.RessourceController;
 import com.groupeisi.api.controller.StudentController;
 
 import javax.ws.rs.ApplicationPath;
@@ -14,10 +15,11 @@ public class ConfigApplication extends Application {
 
     public ConfigApplication() {
         this.singletons.add(new StudentController());
+        this.singletons.add(new RessourceController());
     }
 
     @Override
     public Set<Object> getSingletons() {
-        return super.getSingletons();
+        return this.singletons;
     }
 }
